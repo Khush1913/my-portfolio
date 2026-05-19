@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-dark-bg text-gray-100 font-sans antialiased overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+  
+  .glass-card {
+    @apply bg-dark-surface/80 backdrop-blur-xl border border-dark-border shadow-lg shadow-primary/5 hover:border-primary/50 transition-all duration-300;
+  }
+  
+  .glass-nav {
+    @apply bg-dark-bg/80 backdrop-blur-md border-b border-white/5;
+  }
+  
+  .glow-effect {
+    @apply relative;
+  }
+  
+  .glow-effect::before {
+    @apply content-[''] absolute -inset-0.5 bg-gradient-to-r from-primary to-secondary rounded-xl opacity-0 transition-opacity duration-300 blur;
+    z-index: -1;
+  }
+  
+  .glow-effect:hover::before {
+    @apply opacity-30;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-dark-surface;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/80 rounded-full hover:bg-primary transition-colors;
+}
+
+/* Grid Pattern Background */
+.bg-grid-pattern {
+  background-image: linear-gradient(rgba(108, 99, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(108, 99, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
